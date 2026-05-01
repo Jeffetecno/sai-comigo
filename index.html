@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Surpresa</title>
+    <link rel="stylesheet" href="estilo.css">
+
+    <style>
+        /* ❌ erro no input */
+        .erro {
+            border: 2px solid red;
+            animation: shake 0.3s;
+        }
+
+        @keyframes shake {
+            0% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            50% { transform: translateX(5px); }
+            75% { transform: translateX(-5px); }
+            100% { transform: translateX(0); }
+        }
+
+        /* ❤️ coração (garante visibilidade) */
+        .heart {
+            position: fixed;
+            bottom: -20px;
+            color: #ff2d55;
+            font-size: 18px;
+            pointer-events: none;
+            z-index: 9999;
+            animation: subir 4s linear forwards;
+            opacity: 0;
+        }
+
+        @keyframes subir {
+            0% { transform: translateY(0); opacity: 0; }
+            10% { opacity: 1; }
+            100% { transform: translateY(-110vh); opacity: 0; }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- VÍDEO -->
+<video autoplay muted loop playsinline id="video-fundo">
+    <source src="videosfundo.mp4" type="video/mp4">
+</video>
+
+<!-- CONTEÚDO -->
+<div class="container">
+    <input 
+        type="text" 
+        id="nome" 
+        placeholder="Digite seu nome..." 
+        maxlength="20"
+    />
+    <br>
+    <button onclick="irParaPergunta()">Continuar</button>
+</div>
+
+<script>
+// 👉 botão continuar
+function irParaPergunta() {
+    const nomeInput = document.getElementById("nome");
+    const nome = nomeInput.value.trim();
+
+    if (nome === "") {
+        nomeInput.classList.add("erro");
+        nomeInput.focus();
+        return;
+    }
+
+    nomeInput.classList.remove("erro");
+
+    localStorage.setItem("nomePessoa", nome);
+    localStorage.setItem("tocarMusica", "true");
+
+    window.location.href = "pergunta.html";
+}
+
+// 👉 tecla Enter
+document.getElementById("nome").addEventListener("keypress", function(e) {
+    if (e.key === "Enter") {
+        irParaPergunta();
+    }
+});
+</script>
+
+<script>
+function criarCoracao() {
+    const heart = document.createElement('div');
+    heart.className = 'heart';
+
+    heart.innerHTML = '❤️';
+
+    // posição aleatória
+   heart.style.left = (50 + (Math.random() * 20 - 10)) + '%';
+heart.style.top = (50 + (Math.random() * 20 - 10)) + '%';
+
+    // tamanho aleatório
+    let size = Math.random() * 20 + 10;
+    heart.style.fontSize = size + 'px';
+
+    // duração aleatória
+    heart.style.animationDuration = (3 + Math.random() * 3) + 's';
+
+   document.querySelector('.container').appendChild(heart);
+
+    // remove depois da animação
+    setTimeout(() => {
+        heart.remove();
+    }, 6000);
+}
+
+// cria corações continuamente
+setInterval(criarCoracao, 120);
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ficante Premium Plus</title>
+    <link rel="stylesheet" href="estilo.css">
+
+    <style>
+        .heart {
+            position: fixed;
+            bottom: -20px;
+            color: #ff2d55;
+            font-size: 18px;
+            pointer-events: none;
+            animation: subir 4s linear forwards;
+            z-index: 9999;
+            opacity: 0;
+        }
+
+        @keyframes subir {
+            0% {
+                transform: translateY(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-110vh);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h1>🎉 Se lascou! 🎉</h1>
+
+        <p>
+            Passo para te pegar às 19:00! <strong>Espero que esteja pronta</strong> 💕<br>
+            Prepare-se para viver momentos engraçados!
+        </p>
+
+        <p id="contador"></p>
+    </div>
+
+    <script>
+        // ⏳ contador WhatsApp
+        let tempo = 6;
+        const contador = document.getElementById("contador");
+
+        function atualizar() {
+            contador.innerText = `Abrindo WhatsApp em ${tempo} segundos...`;
+
+            if (tempo <= 0) {
+                clearInterval(intervalo);
+
+                const numero = "5554999768323";
+                const mensagem = encodeURIComponent("Oi! Eu aceito sair com você ❤️");
+
+                window.location.href = `https://wa.me/${numero}?text=${mensagem}`;
+            }
+
+            tempo--;
+        }
+
+        const intervalo = setInterval(atualizar, 1000);
+        atualizar();
+    </script>
+
+    <script>
+ function criarCoracao() {
+    const heart = document.createElement('div');
+    heart.className = 'heart';
+
+    heart.innerHTML = '❤️';
+
+    // posição aleatória
+   heart.style.left = (50 + (Math.random() * 20 - 10)) + '%';
+heart.style.top = (50 + (Math.random() * 20 - 10)) + '%';
+
+    // tamanho aleatório
+    let size = Math.random() * 20 + 10;
+    heart.style.fontSize = size + 'px';
+
+    // duração aleatória
+    heart.style.animationDuration = (3 + Math.random() * 3) + 's';
+
+   document.querySelector('.container').appendChild(heart);
+
+    // remove depois da animação
+    setTimeout(() => {
+        heart.remove();
+    }, 6000);
+}
+
+// cria corações continuamente
+setInterval(criarCoracao, 120);
+
+</script>
+
+</body>
+</html>

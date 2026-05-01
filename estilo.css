@@ -1,0 +1,171 @@
+/* RESET BÁSICO */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* FUNDO */
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+
+    width: 100vw;
+    height: 100vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    overflow: hidden;
+
+    background: linear-gradient(135deg, #000000, #2c2c2c);
+}
+
+/* VÍDEO DE FUNDO */
+#video-fundo {
+    position: fixed;
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    z-index: -1;
+}
+
+/* MOLDURA (TELA CHEIA ESTILO APP) */
+.container {
+    width: 95vw;
+    height: 92vh;
+
+    max-width: 420px;
+    max-height: 900px;
+
+    background: rgb(5, 4, 5);
+    border-radius: 25px;
+
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+    color: white;
+
+    padding: 20px;
+
+    position: relative;
+    overflow: hidden;
+}
+
+/* TEXTO */
+.titulo {
+    font-size: 24px;
+    line-height: 1.5;
+    color: rgb(228, 20, 235);
+}
+
+.titulo strong {
+    color: #ea0933;
+}
+
+/* BOTÕES */
+.buttons {
+    margin-top: 30px;
+    position: relative;
+
+    width: 100%;
+    height: 160px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+}
+
+/* BOTÃO */
+button {
+    padding: 14px 26px;
+    font-size: 16px;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+
+    background: linear-gradient(135deg, #f6022f, #fb0be3);
+    color: white;
+
+    transition: 0.25s ease;
+}
+
+button:hover {
+    transform: scale(1.05);
+}
+
+/* BOTÃO NÃO (CORRIGIDO) */
+#naoBtn {
+    position: absolute;
+    left: 75%;
+    top: 34%;
+    transform: translate(-50%)
+}
+
+/* ❤️ CORAÇÕES */
+.heart {
+    position: fixed;
+    bottom: -20px;
+    color: #ff2d55;
+    font-size: 18px;
+    pointer-events: none;
+    z-index: 9999;
+    animation: subir linear forwards;
+    opacity: 0;
+}
+
+/* ANIMAÇÃO CORAÇÃO */
+@keyframes subir {
+    0% {
+        transform: translateY(0);
+        opacity: 0;
+    }
+    10% {
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-110vh);
+        opacity: 0;
+    }
+}#nome {
+    width: 80%;
+    padding: 12px 15px;
+
+    border: none;
+    border-radius: 10px;
+
+    background: rgba(0, 0, 0, 0.4); /* caixinha escura */
+    color: white; /* texto branco */
+
+    outline: none;
+    font-size: 16px;
+
+    text-align: center;
+}
+
+/* cor do placeholder */
+#nome::placeholder {
+    color: rgba(255, 255, 255, 0.7);
+}.erro {
+    border: 2px solid #ff2d55;
+    animation: shake 0.3s;
+}
+
+@keyframes shake {
+    0% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    50% { transform: translateX(5px); }
+    75% { transform: translateX(-5px); }
+    100% { transform: translateX(0); }
+}

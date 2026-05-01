@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pedido</title>
+    <link rel="stylesheet" href="estilo.css">
+
+    <style>
+        #naoBtn {
+            position: absolute;
+        }
+
+        .buttons {
+            position: relative;
+            width: 100%;
+            height: 150px;
+            overflow: hidden;
+        }
+
+        /* ❤️ CORAÇÃO */
+        .heart {
+            position: fixed;
+            bottom: -20px;
+            color: #ff2d55;
+            font-size: 18px;
+            pointer-events: none;
+            animation: subir 4s linear forwards;
+            z-index: 9999;
+            opacity: 0;
+        }
+
+        @keyframes subir {
+            0% {
+                transform: translateY(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-110vh);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<audio id="musica" src="musica.mp3" loop></audio>
+
+<div class="container">
+    <h1 class="titulo" id="tituloNome">💖</h1>
+
+    <p class="subtitulo">
+        Você aceita sair comigo esse sábado?
+    </p>
+
+    <div class="buttons">
+        <button onclick="window.location.href='final.html'">Sim</button>
+        <button id="naoBtn">Não</button>
+    </div>
+</div>
+
+<script>
+// 🎵 música + nome
+window.addEventListener("load", () => {
+    const nome = localStorage.getItem("nomePessoa");
+    const titulo = document.getElementById("tituloNome");
+
+    if (nome && titulo) {
+        titulo.textContent = nome;
+    }
+
+    const tocar = localStorage.getItem("tocarMusica");
+
+    if (tocar === "true") {
+        const musica = document.getElementById("musica");
+        musica.volume = 0.3;
+
+        musica.play().catch(() => {
+            console.log("Autoplay bloqueado.");
+        });
+    }
+});
+</script>
+
+<script>
+// 🎯 botão fugir
+const botao = document.getElementById('naoBtn');
+const area = document.querySelector('.buttons');
+
+botao.addEventListener('mouseover', moverBotao);
+botao.addEventListener('click', moverBotao);
+
+function moverBotao() {
+    const largura = area.clientWidth - botao.offsetWidth;
+    const altura = area.clientHeight - botao.offsetHeight;
+
+    const x = Math.random() * largura;
+    const y = Math.random() * altura;
+
+    botao.style.left = x + 'px';
+    botao.style.top = y + 'px';
+}
+</script>
+
+<script>
+function criarCoracao() {
+    const heart = document.createElement('div');
+    heart.className = 'heart';
+
+    heart.innerHTML = '❤️';
+
+    // posição aleatória
+   heart.style.left = (50 + (Math.random() * 20 - 10)) + '%';
+heart.style.top = (50 + (Math.random() * 20 - 10)) + '%';
+
+    // tamanho aleatório
+    let size = Math.random() * 20 + 10;
+    heart.style.fontSize = size + 'px';
+
+    // duração aleatória
+    heart.style.animationDuration = (3 + Math.random() * 3) + 's';
+
+   document.querySelector('.container').appendChild(heart);
+
+    // remove depois da animação
+    setTimeout(() => {
+        heart.remove();
+    }, 6000);
+}
+
+// cria corações continuamente
+setInterval(criarCoracao, 120);
+
+</script>
+
+</body>
+</html>
